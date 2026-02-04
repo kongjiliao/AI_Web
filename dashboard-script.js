@@ -175,6 +175,194 @@ const cardDefinitions = {
                 </div>
             </div>
         `
+    },
+    'control-card': {
+        title: '控制数据',
+        icon: '🎮',
+        size: 'medium',
+        content: `
+            <div class="grid-2x2">
+                <div class="data-card">
+                    <h3>LQR 控制输出</h3>
+                    <div class="value" id="LQR_u">--</div>
+                    <div class="unit">控制量</div>
+                    <div class="bar">
+                        <div class="bar-fill" id="LQR_u_bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="data-card">
+                    <h3>偏航输出</h3>
+                    <div class="value" id="YAW_output">--</div>
+                    <div class="unit">控制量</div>
+                </div>
+                <div class="data-card">
+                    <h3>角度控制</h3>
+                    <div class="value" id="angle_control">--</div>
+                    <div class="unit">控制量</div>
+                </div>
+                <div class="data-card">
+                    <h3>角速度控制</h3>
+                    <div class="value" id="gyro_control">--</div>
+                    <div class="unit">控制量</div>
+                </div>
+                <div class="data-card">
+                    <h3>位移控制</h3>
+                    <div class="value" id="distance_control">--</div>
+                    <div class="unit">控制量</div>
+                </div>
+                <div class="data-card">
+                    <h3>速度控制</h3>
+                    <div class="value" id="speed_control">--</div>
+                    <div class="unit">控制量</div>
+                </div>
+            </div>
+        `
+    },
+    'servo-card': {
+        title: '舵机数据',
+        icon: '🦾',
+        size: 'medium',
+        content: `
+            <div class="grid-2x2">
+                <div class="data-card">
+                    <h3>舵机1 位置</h3>
+                    <div class="value" id="servo1_pos">--</div>
+                    <div class="unit">微秒 (μs)</div>
+                </div>
+                <div class="data-card">
+                    <h3>舵机2 位置</h3>
+                    <div class="value" id="servo2_pos">--</div>
+                    <div class="unit">微秒 (μs)</div>
+                </div>
+                <div class="data-card">
+                    <h3>机器人高度</h3>
+                    <div class="value" id="wrobot_height">--</div>
+                    <div class="unit">毫米 (mm)</div>
+                </div>
+                <div class="data-card">
+                    <h3>腿部补偿</h3>
+                    <div class="value" id="leg_position_add">--</div>
+                    <div class="unit">毫米 (mm)</div>
+                </div>
+                <div class="data-card">
+                    <h3>左腿高度</h3>
+                    <div class="value" id="left_height">--</div>
+                    <div class="unit">毫米 (mm)</div>
+                </div>
+                <div class="data-card">
+                    <h3>右腿高度</h3>
+                    <div class="value" id="right_height">--</div>
+                    <div class="unit">毫米 (mm)</div>
+                </div>
+            </div>
+        `
+    },
+    'controller-card': {
+        title: '控制器输入',
+        icon: '🎯',
+        size: 'medium',
+        content: `
+            <div class="grid-2x2">
+                <div class="data-card">
+                    <h3>左摇杆 水平</h3>
+                    <div class="value" id="joyLHori">--</div>
+                    <div class="unit">数值</div>
+                </div>
+                <div class="data-card">
+                    <h3>左摇杆 垂直</h3>
+                    <div class="value" id="joyLVert">--</div>
+                    <div class="unit">数值</div>
+                </div>
+                <div class="data-card">
+                    <h3>右摇杆 水平</h3>
+                    <div class="value" id="joyRHori">--</div>
+                    <div class="unit">数值</div>
+                </div>
+                <div class="data-card">
+                    <h3>右摇杆 垂直</h3>
+                    <div class="value" id="joyRVert">--</div>
+                    <div class="unit">数值</div>
+                </div>
+                <div class="data-card">
+                    <h3>左扳机</h3>
+                    <div class="value" id="trigLT">--</div>
+                    <div class="unit">数值</div>
+                </div>
+                <div class="data-card">
+                    <h3>右扳机</h3>
+                    <div class="value" id="trigRT">--</div>
+                    <div class="unit">数值</div>
+                </div>
+            </div>
+        `
+    },
+    'status-card': {
+        title: '系统状态',
+        icon: '📊',
+        size: 'large',
+        content: `
+            <div class="grid-2x2">
+                <div class="data-card">
+                    <h3>机器人使能</h3>
+                    <div class="value" id="robot_enabled">--</div>
+                    <div class="unit">状态</div>
+                </div>
+                <div class="data-card">
+                    <h3>坐下状态</h3>
+                    <div class="value" id="sitting_down">--</div>
+                    <div class="unit">状态</div>
+                </div>
+                <div class="data-card">
+                    <h3>跳跃标志</h3>
+                    <div class="value" id="jump_flag">--</div>
+                    <div class="unit">状态</div>
+                </div>
+                <div class="data-card">
+                    <h3>障碍模式</h3>
+                    <div class="value" id="obstacle_mode">--</div>
+                    <div class="unit">状态</div>
+                </div>
+                <div class="data-card">
+                    <h3>超级平衡模式</h3>
+                    <div class="value" id="super_balance_mode">--</div>
+                    <div class="unit">状态</div>
+                </div>
+                <div class="data-card">
+                    <h3>龙头模式</h3>
+                    <div class="value" id="dragon_head_mode">--</div>
+                    <div class="unit">状态</div>
+                </div>
+                <div class="data-card">
+                    <h3>障碍级别</h3>
+                    <div class="value" id="obstacle_level">--</div>
+                    <div class="unit">级别</div>
+                </div>
+                <div class="data-card">
+                    <h3>执行动作中</h3>
+                    <div class="value" id="isExecutingAction">--</div>
+                    <div class="unit">状态</div>
+                </div>
+            </div>
+        `
+    },
+    'time-card': {
+        title: '时间数据',
+        icon: '⏱️',
+        size: 'small',
+        content: `
+            <div class="grid-2x2">
+                <div class="data-card full-width">
+                    <h3>系统运行时间</h3>
+                    <div class="value large" id="uptime">--</div>
+                    <div class="unit">秒 (s)</div>
+                </div>
+                <div class="data-card full-width">
+                    <h3>数据更新频率</h3>
+                    <div class="value large" id="update_rate">--</div>
+                    <div class="unit">赫兹 (Hz)</div>
+                </div>
+            </div>
+        `
     }
 };
 
@@ -190,17 +378,31 @@ let gallerySearchTerm = '';
 function loadDashboard() {
     const savedDashboard = localStorage.getItem('dashboardLayout');
     if (savedDashboard) {
-        dashboardCards = JSON.parse(savedDashboard);
+        try {
+            dashboardCards = JSON.parse(savedDashboard);
+        } catch (e) {
+            console.error('解析仪表板布局失败:', e);
+            dashboardCards = [];
+        }
     } else {
         // 如果没有保存的布局，从添加的卡片加载
         const savedCards = localStorage.getItem('dashboardCards');
         if (savedCards) {
-            const cardIds = JSON.parse(savedCards);
-            dashboardCards = cardIds.map(cardId => ({
-                id: cardId,
-                position: { x: 0, y: 0 },
-                size: cardDefinitions[cardId]?.size || 'medium'
-            }));
+            try {
+                const cardIds = JSON.parse(savedCards);
+                dashboardCards = cardIds.map(cardId => ({
+                    id: cardId,
+                    position: { x: 0, y: 0 },
+                    size: cardDefinitions[cardId]?.size || 'medium'
+                }));
+                // 保存新的布局格式供以后使用
+                saveDashboard();
+            } catch (e) {
+                console.error('解析卡片列表失败:', e);
+                dashboardCards = [];
+            }
+        } else {
+            dashboardCards = [];
         }
     }
     
@@ -211,6 +413,11 @@ function loadDashboard() {
 // 保存仪表板布局
 function saveDashboard() {
     localStorage.setItem('dashboardLayout', JSON.stringify(dashboardCards));
+    
+    // 同步更新dashboardCards以保持与卡片库同步
+    const addedCardIds = dashboardCards.map(card => card.id);
+    localStorage.setItem('dashboardCards', JSON.stringify(addedCardIds));
+    
     showNotification('仪表板布局已保存');
 }
 
@@ -557,6 +764,16 @@ function renderCardGallery() {
             previewContent = '<div style="text-align: center;"><div style="font-size: 2em; color: #ff6b6b;">🔋</div><p style="color: #aaa;">电源数据监控</p></div>';
         } else if (card.id === 'pid-card') {
             previewContent = '<div style="text-align: center;"><div style="font-size: 2em; color: #ff55ff;">📈</div><p style="color: #aaa;">PID模拟调节</p></div>';
+        } else if (card.id === 'control-card') {
+            previewContent = '<div style="text-align: center;"><div style="font-size: 2em; color: #ffaa00;">🎮</div><p style="color: #aaa;">控制数据监控</p></div>';
+        } else if (card.id === 'servo-card') {
+            previewContent = '<div style="text-align: center;"><div style="font-size: 2em; color: #aa55ff;">🦾</div><p style="color: #aaa;">舵机数据监控</p></div>';
+        } else if (card.id === 'controller-card') {
+            previewContent = '<div style="text-align: center;"><div style="font-size: 2em; color: #ff55aa;">🎯</div><p style="color: #aaa;">控制器输入监控</p></div>';
+        } else if (card.id === 'status-card') {
+            previewContent = '<div style="text-align: center;"><div style="font-size: 2em; color: #55aaff;">📊</div><p style="color: #aaa;">系统状态监控</p></div>';
+        } else if (card.id === 'time-card') {
+            previewContent = '<div style="text-align: center;"><div style="font-size: 2em; color: #55ffaa;">⏱️</div><p style="color: #aaa;">时间数据监控</p></div>';
         }
         
         const sizeTagClass = card.size === 'small' ? 'size-small' : 

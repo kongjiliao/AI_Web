@@ -378,6 +378,22 @@
 
         // 从localStorage加载已添加的卡片状态
         function loadCardStates() {
+            // 优先从dashboardLayout加载卡片状态，保持与仪表盘同步
+            const savedLayout = localStorage.getItem('dashboardLayout');
+            if (savedLayout) {
+                try {
+                    const dashboardCards = JSON.parse(savedLayout);
+                    const addedCardIds = dashboardCards.map(card => card.id);
+                    allCards.forEach(card => {
+                        card.added = addedCardIds.includes(card.id);
+                    });
+                    return;
+                } catch (e) {
+                    console.error('解析仪表板布局失败:', e);
+                }
+            }
+            
+            // 向后兼容：如果没有dashboardLayout，从旧的dashboardCards加载
             const savedStates = localStorage.getItem('dashboardCards');
             if (savedStates) {
                 const addedCards = JSON.parse(savedStates);
@@ -391,6 +407,51 @@
         function saveCardStates() {
             const addedCards = allCards.filter(card => card.added).map(card => card.id);
             localStorage.setItem('dashboardCards', JSON.stringify(addedCards));
+            
+            // 同时更新dashboardLayout以保持同步
+            const savedLayout = localStorage.getItem('dashboardLayout');
+            if (savedLayout) {
+                try {
+                    const dashboardCards = JSON.parse(savedLayout);
+                    const updatedDashboardCards = [];
+                    
+                    // 保留现有的卡片配置（大小、位置等）
+                    dashboardCards.forEach(card => {
+                        if (addedCards.includes(card.id)) {
+                            updatedDashboardCards.push(card);
+                        }
+                    });
+                    
+                    // 添加新添加的卡片（使用默认大小）
+                    addedCards.forEach(cardId => {
+                        if (!updatedDashboardCards.some(card => card.id === cardId)) {
+                            const cardDef = allCards.find(c => c.id === cardId);
+                            if (cardDef) {
+                                updatedDashboardCards.push({
+                                    id: cardId,
+                                    size: cardDef.size === 'small' ? 'small' : 
+                                          cardDef.size === 'medium' ? 'medium' : 'large'
+                                });
+                            }
+                        }
+                    });
+                    
+                    localStorage.setItem('dashboardLayout', JSON.stringify(updatedDashboardCards));
+                } catch (e) {
+                    console.error('更新仪表板布局失败:', e);
+                }
+            } else {
+                // 如果没有dashboardLayout，创建新的
+                const newDashboardCards = addedCards.map(cardId => {
+                    const cardDef = allCards.find(c => c.id === cardId);
+                    return {
+                        id: cardId,
+                        size: cardDef?.size === 'small' ? 'small' : 
+                              cardDef?.size === 'medium' ? 'medium' : 'large'
+                    };
+                });
+                localStorage.setItem('dashboardLayout', JSON.stringify(newDashboardCards));
+            }
         }
 
         // 渲染卡片
