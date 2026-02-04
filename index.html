@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>机器人监控系统——寂 - 主页</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .home-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(22, 33, 62, 0.8) 100%);
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin-bottom: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.2em;
+            color: #aaa;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .option-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #00d9ff;
+            box-shadow: 0 15px 30px rgba(0, 217, 255, 0.2);
+        }
+        
+        .option-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .option-card h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #00d9ff;
+        }
+        
+        .option-card p {
+            color: #aaa;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            padding: 12px 35px;
+            background: linear-gradient(90deg, #00ff88, #00d9ff);
+            color: #1a1a2e;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="home-container">
+        <div class="hero">
+            <h1>🤖 机器人监控系统——寂</h1>
+            <p>高度可定制的机器人监控仪表板，按需添加监控卡片，打造个性化的监控界面</p>
+            
+            <div class="options-grid">
+                <a href="dashboard.html" class="option-card">
+                    <div class="option-icon">📊</div>
+                    <h2>仪表板</h2>
+                    <p>自定义监控仪表板，添加和排列您需要的监控卡片，实时查看机器人数据</p>
+                    <div class="btn-primary">进入仪表板</div>
+                </a>
+                
+                <a href="cards.html" class="option-card">
+                    <div class="option-icon">🃏</div>
+                    <h2>卡片库</h2>
+                    <p>浏览所有可用的监控卡片，查看详细信息，添加到您的仪表板</p>
+                    <div class="btn-primary">查看卡片库</div>
+                </a>
+                
+                <a href="showcase.html" class="option-card">
+                    <div class="option-icon">🌟</div>
+                    <h2>卡片展示厅</h2>
+                    <p>以3D翻转效果展示所有监控卡片，悬停查看详细信息，体验交互式预览</p>
+                    <div class="btn-primary">进入展示厅</div>
+                </a>
+                
+                <a href="#" onclick="alert('传统单页模式正在开发中')" class="option-card">
+                    <div class="option-icon">📱</div>
+                    <h2>传统模式</h2>
+                    <p>经典的单页监控界面，包含所有数据面板（开发中）</p>
+                    <div class="btn-primary">即将推出</div>
+                </a>
+            </div>
+        </div>
+        
+        <footer style="margin-top: 60px; color: #666; font-size: 0.9em;">
+            <p>机器人监控系统 v2.0 | 卡片式设计 | 按需定制</p>
+        </footer>
+    </div>
+
+    <script>
+        // 简单的路由功能
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('机器人监控系统主页已加载');
+        });
+    </script>
+</body>
+</html>

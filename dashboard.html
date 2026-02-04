@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仪表板 - 机器人监控系统——寂</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard-styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div class="header-left">
+                <h1 class="gradient-text">📊 监控仪表板</h1>
+                <p>自定义监控界面 - 拖放卡片调整布局</p>
+            </div>
+            <div class="header-right">
+                <a href="index.html" class="btn-dashboard">返回主页</a>
+                <a href="cards.html" class="btn-dashboard">卡片库</a>
+                <a href="showcase.html" class="btn-dashboard">卡片展示</a>
+                <button class="btn-primary" onclick="saveDashboard()">保存布局</button>
+            </div>
+        </div>
+        
+        <div class="dashboard-actions">
+            <div class="layout-controls">
+                <button class="btn-dashboard" onclick="enableEditMode()">编辑模式</button>
+                <button class="btn-dashboard" onclick="addSampleCards()">添加示例</button>
+                <button class="btn-dashboard" onclick="clearDashboard()">清空仪表板</button>
+                <button class="btn-dashboard" onclick="showCardGallery()">浏览卡片</button>
+            </div>
+            <div>
+                <span class="card-count-text">
+                    已添加 <span id="cardCount">0</span> 张卡片
+                </span>
+            </div>
+        </div>
+        
+        <div class="cards-grid" id="cardsGrid">
+            <!-- 卡片将通过JavaScript动态加载 -->
+        </div>
+        
+        <div class="empty-dashboard" id="emptyDashboard" style="display: none;">
+            <h2>仪表板空空如也 🫤</h2>
+            <p>您还没有添加任何监控卡片到仪表板。前往卡片库选择您需要的监控卡片，添加到仪表板中即可开始监控。</p>
+            <div class="empty-dashboard-actions">
+                <a href="cards.html" class="btn-primary">前往卡片库</a>
+                <button class="btn-dashboard" onclick="addSampleCards()">添加示例卡片</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 卡片展示模态框 -->
+    <div id="cardGalleryModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content card-gallery-modal">
+            <div class="modal-header">
+                <h2 class="gradient-text">🃏 卡片展示</h2>
+                <button class="modal-close" onclick="hideCardGallery()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="card-gallery-container">
+                    <div class="card-gallery-filters">
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" onclick="filterGallery('all')">全部</button>
+                            <button class="filter-btn" onclick="filterGallery('small')">小型卡片</button>
+                            <button class="filter-btn" onclick="filterGallery('medium')">中型卡片</button>
+                            <button class="filter-btn" onclick="filterGallery('large')">大型卡片</button>
+                            <button class="filter-btn" onclick="filterGallery('added')">已添加</button>
+                            <button class="filter-btn" onclick="filterGallery('available')">可用</button>
+                        </div>
+                        <div class="search-box">
+                            <input type="text" class="search-input" placeholder="🔍 搜索卡片..." id="gallerySearch" oninput="searchGallery()">
+                        </div>
+                    </div>
+                    <div class="card-gallery-grid" id="cardGalleryGrid">
+                        <!-- 卡片将通过JavaScript动态加载 -->
+                    </div>
+                    <div class="gallery-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">卡片总数:</span>
+                            <span class="stat-value" id="totalCards">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">已添加:</span>
+                            <span class="stat-value" id="addedCards">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">可用:</span>
+                            <span class="stat-value" id="availableCards">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="dashboard-script.js"></script>
+</body>
+</html>

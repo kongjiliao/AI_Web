@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>机器人实时监测系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 机器人实时监测系统</h1>
+            <div class="status-indicator">
+                <span id="connection-status" class="status disconnected">未连接</span>
+            </div>
+        </header>
+
+        <!-- IMU 数据 -->
+        <section class="panel collapsible-panel imu-panel">
+            <div class="panel-header">
+                <h2>IMU 惯性测量单元</h2>
+                <span class="collapse-icon">▼</span>
+            </div>
+            <div class="panel-content">
+                <div class="grid-2x2">
+                    <div class="data-card">
+                        <h3>俯仰角度 (Pitch)</h3>
+                        <div class="value" id="LQR_angle">--</div>
+                        <div class="unit">度 (°)</div>
+                    </div>
+                    <div class="data-card">
+                        <h3>横滚角度 (Roll)</h3>
+                        <div class="value" id="roll_angle">--</div>
+                        <div class="unit">度 (°)</div>
+                    </div>
+                    <div class="data-card">
+                        <h3>俯仰角速度</h3>
+                        <div class="value" id="LQR_gyro">--</div>
+                        <div class="unit">度/秒 (°/s)</div>
+                    </div>
+                    <div class="data-card">
+                        <h3>偏航角速度 (Yaw)</h3>
+                        <div class="value" id="YAW_gyro">--</div>
+                        <div class="unit">度/秒 (°/s)</div>
+                    </div>
+                    <div class="data-card full-width">
+                        <h3>Z轴加速度</h3>
+                        <div class="value" id="z_accel">--</div>
+                        <div class="unit">g</div>
+                        <div class="bar">
+                            <div class="bar-fill" id="z_accel_bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PID 模拟调节 -->
+        <section class="panel collapsible-panel pid-panel">
+            <div class="panel-header">
+                <h2>PID 模拟调节</h2>
+                <span class="collapse-icon">▼</span>
+            </div>
+            <div class="panel-content">
+                <div class="pid-controls">
+                    <div class="pid-params">
+                        <div class="pid-param">
+                            <h3>目标俯仰角</h3>
+                            <div class="slider-container">
+                                <input type="range" id="targetAngle" min="-30" max="30" step="0.1" value="0" class="slider">
+                                <div class="slider-value">
+                                    <span id="targetAngleValue">0.0°</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pid-param">
+                            <h3>比例系数 Kp</h3>
+                            <div class="slider-container">
+                                <input type="range" id="Kp" min="0" max="10" step="0.01" value="1.0" class="slider">
+                                <div class="slider-value">
+                                    <span id="KpValue">1.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pid-param">
+                            <h3>积分系数 Ki</h3>
+                            <div class="slider-container">
+                                <input type="range" id="Ki" min="0" max="5" step="0.001" value="0.0" class="slider">
+                                <div class="slider-value">
+                                    <span id="KiValue">0.000</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pid-param">
+                            <h3>微分系数 Kd</h3>
+                            <div class="slider-container">
+                                <input type="range" id="Kd" min="0" max="2" step="0.001" value="0.0" class="slider">
+                                <div class="slider-value">
+                                    <span id="KdValue">0.000</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pid-param">
+                            <h3>采样周期 (ms)</h3>
+                            <div class="slider-container">
+                                <input type="range" id="sampleTime" min="10" max="200" step="10" value="100" class="slider">
+                                <div class="slider-value">
+                                    <span id="sampleTimeValue">100ms</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pid-status">
+                        <div class="data-card">
+                            <h3>当前俯仰角</h3>
+                            <div class="value" id="pidCurrentAngle">0.00</div>
+                            <div class="unit">度 (°)</div>
+                        </div>
+                        <div class="data-card">
+                            <h3>PID 输出</h3>
+                            <div class="value" id="pidOutput">0.00</div>
+                            <div class="unit">控制量</div>
+                        </div>
+                        <div class="data-card">
+                            <h3>误差</h3>
+                            <div class="value" id="pidError">0.00</div>
+                            <div class="unit">度 (°)</div>
+                        </div>
+                        <div class="data-card">
+                            <h3>系统时间</h3>
+                            <div class="value" id="pidTime">0</div>
+                            <div class="unit">秒</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="pidChart" width="800" height="300"></canvas>
+                    </div>
+                    
+                    <div class="pid-buttons">
+                        <button id="pidStart" class="btn btn-start">开始模拟</button>
+                        <button id="pidReset" class="btn btn-reset">重置</button>
+                        <button id="pidExport" class="btn btn-export">导出数据</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 电机数据 -->
+        <section class="panel collapsible-panel motor-panel">
+            <div class="panel-header">
+                <h2>电机数据</h2>
+                <span class="collapse-icon">▼</span>
+            </div>
+            <div class="panel-content">
+                <div class="grid-2x2">
+                <div class="data-card">
+                    <h3>电机1 轴角度</h3>
+                    <div class="value" id="motor1_angle">--</div>
+                    <div class="unit">弧度 (rad)</div>
+                </div>
+                <div class="data-card">
+                    <h3>电机2 轴角度</h3>
+                    <div class="value" id="motor2_angle">--</div>
+                    <div class="unit">弧度 (rad)</div>
+                </div>
+                <div class="data-card">
+                    <h3>电机1 角速度</h3>
+                    <div class="value" id="motor1_velocity">--</div>
+                    <div class="unit">弧度/秒 (rad/s)</div>
+                </div>
+                <div class="data-card">
+                    <h3>电机2 角速度</h3>
+                    <div class="value" id="motor2_velocity">--</div>
+                    <div class="unit">弧度/秒 (rad/s)</div>
+                </div>
+                <div class="data-card">
+                    <h3>平均位移量</h3>
+                    <div class="value" id="LQR_distance">--</div>
+                    <div class="unit">弧度 (rad)</div>
+                </div>
+                <div class="data-card">
+                    <h3>平均速度</h3>
+                    <div class="value" id="LQR_speed">--</div>
+                    <div class="unit">弧度/秒 (rad/s)</div>
+                </div>
+                <div class="data-card full-width">
+                    <h3>速度变化率</h3>
+                    <div class="value" id="robot_speed_diff">--</div>
+                    <div class="unit">rad/s</div>
+                    <div class="status-badge" id="wheel_status">--</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 控制数据 -->
+        <section class="panel collapsible-panel control-panel">
+            <div class="panel-header">
+                <h2>控制数据</h2>
+                <span class="collapse-icon">▼</span>
+            </div>
+            <div class="panel-content">
+                <div class="grid-2x2">
+                <div class="data-card">
+                    <h3>总控制输出 (LQR_u)</h3>
+                    <div class="value" id="LQR_u">--</div>
+                    <div class="unit">伏特 (V)</div>
+                    <div class="bar">
+                        <div class="bar-fill" id="LQR_u_bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="data-card">
+                    <h3>偏航输出 (YAW)</h3>
+                    <div class="value" id="YAW_output">--</div>
+                    <div class="unit">伏特 (V)</div>
+                </div>
+                <div class="data-card">
+                    <h3>角度控制</h3>
+                    <div class="value" id="angle_control">--</div>
+                    <div class="unit">V</div>
+                </div>
+                <div class="data-card">
+                    <h3>角速度控制</h3>
+                    <div class="value" id="gyro_control">--</div>
+                    <div class="unit">V</div>
+                </div>
+                <div class="data-card">
+                    <h3>位移控制</h3>
+                    <div class="value" id="distance_control">--</div>
+                    <div class="unit">V</div>
+                </div>
+                <div class="data-card">
+                    <h3>速度控制</h3>
+                    <div class="value" id="speed_control">--</div>
+                    <div class="unit">V</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 舵机数据 -->
+        <section class="panel collapsible-panel servo-panel">
+            <div class="panel-header">
+                <h2>舵机数据</h2>
+                <span class="collapse-icon">▼</span>
+            </div>
+            <div class="panel-content">
+                <div class="grid-2x2">
+                <div class="data-card">
+                    <h3>舵机1 位置</h3>
+                    <div class="value" id="servo1_pos">--</div>
+                    <div class="unit">脉冲值</div>
+                </div>
+                <div class="data-card">
+                    <h3>舵机2 位置</h3>
+                    <div class="value" id="servo2_pos">--</div>
+                    <div class="unit">脉冲值</div>
+                </div>
+                <div class="data-card">
+                    <h3>机身高度</h3>
+                    <div class="value" id="wrobot_height">--</div>
+                    <div class="unit">级别 (30-50)</div>
+                </div>
+                <div class="data-card">
+                    <h3>腿部补偿量</h3>
+                    <div class="value" id="leg_position_add">--</div>
+                    <div class="unit">脉冲值</div>
+                </div>
+                <div class="data-card">
+                    <h3>左腿高度</h3>
+                    <div class="value" id="left_height">--</div>
+                    <div class="unit">级别</div>
+                </div>
+                <div class="data-card">
+                    <h3>右腿高度</h3>
+                    <div class="value" id="right_height">--</div>
+                    <div class="unit">级别</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 电源数据 -->
+        <section class="panel collapsible-panel power-panel">
+            <div class="panel-header">
+                <h2>电源数据</h2>
+                <span class="collapse-icon">▼</span>
+            </div>
+            <div class="panel-content">
+                <div class="grid-2x2">
+                <div class="data-card full-width">
+                    <h3>电池电压</h3>
+                    <div class="value large" id="battery">--</div>
+                    <div class="unit">伏特 (V)</div>
+                    <div class="bar">
+                        <div class="bar-fill battery" id="battery_bar" style="width: 0%"></div>
+                    </div>
+                    <div class="status-badge" id="battery_status">--</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 控制器输入 -->
+        <section class="panel collapsible-panel controller-panel">
+            <div class="panel-header">
+                <h2>控制器输入</h2>
+                <span class="collapse-icon">▼</span>
+            </div>
+            <div class="panel-content">
+                <div class="grid-2x2">
+                <div class="data-card">
+                    <h3>左摇杆 X</h3>
+                    <div class="value" id="joyLHori">--</div>
+                    <div class="unit">-100 ~ 100</div>
+                </div>
+                <div class="data-card">
+                    <h3>左摇杆 Y</h3>
+                    <div class="value" id="joyLVert">--</div>
+                    <div class="unit">-100 ~ 100</div>
+                </div>
+                <div class="data-card">
+                    <h3>右摇杆 X</h3>
+                    <div class="value" id="joyRHori">--</div>
+                    <div class="unit">-100 ~ 100</div>
+                </div>
+                <div class="data-card">
+                    <h3>右摇杆 Y</h3>
+                    <div class="value" id="joyRVert">--</div>
+                    <div class="unit">-100 ~ 100</div>
+                </div>
+                <div class="data-card">
+                    <h3>左扳机</h3>
+                    <div class="value" id="trigLT">--</div>
+                    <div class="unit">0-1023</div>
+                </div>
+                <div class="data-card">
+                    <h3>右扳机</h3>
+                    <div class="value" id="trigRT">--</div>
+                    <div class="unit">0-1023</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 状态信息 -->
+        <section class="panel collapsible-panel status-panel">
+            <div class="panel-header">
+                <h2>系统状态</h2>
+                <span class="collapse-icon">▼</span>
+            </div>
+            <div class="panel-content">
+                <div class="grid-2x2">
+                <div class="data-card">
+                    <h3>机器人状态</h3>
+                    <div class="value" id="robot_enabled">--</div>
+                </div>
+                <div class="data-card">
+                    <h3>坐下状态</h3>
+                    <div class="value" id="sitting_down">--</div>
+                </div>
+                <div class="data-card">
+                    <h3>跳跃状态</h3>
+                    <div class="value" id="jump_flag">--</div>
+                </div>
+                <div class="data-card">
+                    <h3>越障模式</h3>
+                    <div class="value" id="obstacle_mode">--</div>
+                </div>
+                <div class="data-card">
+                    <h3>超级平衡</h3>
+                    <div class="value" id="super_balance_mode">--</div>
+                </div>
+                <div class="data-card">
+                    <h3>龙头模式</h3>
+                    <div class="value" id="dragon_head_mode">--</div>
+                </div>
+                <div class="data-card full-width">
+                    <h3>越障等级</h3>
+                    <div class="value" id="obstacle_level">--</div>
+                </div>
+                <div class="data-card full-width">
+                    <h3>执行动作</h3>
+                    <div class="value" id="isExecutingAction">--</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 时间数据 -->
+        <section class="panel collapsible-panel time-panel">
+            <div class="panel-header">
+                <h2>时间数据</h2>
+                <span class="collapse-icon">▼</span>
+            </div>
+            <div class="panel-content">
+                <div class="grid-2x2">
+                <div class="data-card">
+                    <h3>系统运行时间</h3>
+                    <div class="value" id="uptime">--</div>
+                    <div class="unit">秒</div>
+                </div>
+                <div class="data-card">
+                    <h3>更新频率</h3>
+                    <div class="value" id="update_rate">--</div>
+                    <div class="unit">Hz</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
